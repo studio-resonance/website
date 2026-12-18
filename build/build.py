@@ -199,6 +199,8 @@ def simple_page(path, title, description, body, noindex=False):
           + f'<main class="page pattern-light">\n  <div class="wrap">\n{body}\n  </div>\n</main>\n' + FOOTER)
 
 
+simple_page("clients/index.html", "取引実績", "株式会社スタジオレゾナンスの取引実績（お取引先・クライアント）一覧。",
+            (ROOT / "build" / "clients.body.html").read_text(encoding="utf-8"))
 simple_page("privacy/index.html", "プライバシーポリシー", "株式会社スタジオレゾナンスのプライバシーポリシー。",
             (ROOT / "build" / "privacy.body.html").read_text(encoding="utf-8"))
 simple_page("thanks/index.html", "送信完了", "お問い合わせを受け付けました。", """    <h1>THANK YOU</h1>
@@ -247,7 +249,7 @@ for i, n in enumerate(news):
 </main>
 """ + FOOTER)
 
-urls = ["/", "/works/", "/news/"] + [f"/news/{n['slug']}/" for n in news] + ["/privacy/"]
+urls = ["/", "/works/", "/clients/", "/news/"] + [f"/news/{n['slug']}/" for n in news] + ["/privacy/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("built:", len(works), "works,", len(news), "news")

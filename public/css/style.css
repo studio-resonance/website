@@ -307,3 +307,25 @@ html:not(.js) .works-grid[data-limit] .work:nth-child(n+7){display:none}
 .eq-name small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .eq-qty{flex:none;font-size:13px;font-weight:700;color:var(--black);background:var(--panel);border-radius:var(--radius);padding:2px 10px}
 .profile dd a{color:var(--accent)}
+
+/* ---- 取引実績（CLIENTS）：トップと /clients/ 共通 ---- */
+.cl-block{display:grid;grid-template-columns:170px 1fr;gap:0 32px;align-items:start;padding:40px 0;border-top:1px solid var(--black)}
+.cl-block+.cl-block{border-top:1px solid var(--line);border-bottom:1px solid var(--black)}
+.cl-h{margin:0;font-size:20px;letter-spacing:.06em}
+.cl-en{display:block;margin-bottom:6px;font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.18em;color:var(--accent-ink)}
+.cl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.cl-grid li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:500;letter-spacing:.02em;white-space:nowrap;transition:color .3s}
+.cl-grid li:hover{color:var(--accent-ink)}
+.cl-note{grid-column:2;margin:18px 0 0;font-size:12px;color:var(--muted)}
+.cl-more{display:none}
+.cl-page{margin-top:40px}
+@media (max-width:1024px){.cl-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .cl-block{grid-template-columns:1fr;padding:28px 0;gap:14px 0}
+  .cl-h{font-size:17px}
+  .cl-grid{grid-template-columns:1fr}
+  .cl-grid li{padding:9px 0;font-size:13.5px;white-space:normal}
+  .cl-note{grid-column:1}
+  #clients .cl-grid li:nth-child(n+8){display:none}
+  .cl-more{display:block;margin-top:28px}
+}
