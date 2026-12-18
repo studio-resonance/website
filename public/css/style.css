@@ -216,14 +216,14 @@ img,iframe,video{max-width:100%;display:block}
   .company{grid-template-columns:1fr;gap:32px}
 }
 
-/* ======== スマホ・タブレット縦（ハンバーガーメニュー） ======== */
-@media (max-width:900px){
+/* ======== 幅1100px以下（ハンバーガーメニュー） ======== */
+@media (max-width:900px){.page-works .sec{padding-top:120px}}
+@media (max-width:1100px){
   .nav-toggle{display:block}
   .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(0,0,0,.08);font-size:16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
   .nav{color:var(--black)}
   .nav a:not(.btn){padding:16px 4px;border-bottom:1px solid var(--line)}
   .header.is-dark .nav a:not(.btn):hover{color:var(--accent-ink)}
-  .page-works .sec{padding-top:120px}
   .nav .btn{margin-top:16px;min-height:52px;font-size:16px}
   .header.is-open .nav{visibility:visible;opacity:1;transform:none}
 }
